@@ -2,7 +2,7 @@
 /**
  * Payment Gateways by Customer Location for WooCommerce - Postcodes Section Settings
  *
- * @version 1.8.0
+ * @version 1.9.0
  * @since   1.1.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Postcodes' ) ) :
 	/**
 	 * Alg_WC_PGBCL_Settings_Postcodes class.
 	 *
-	 * @version 1.8.0
+	 * @version 1.9.0
 	 * @since   1.1.0
 	 */
 	class Alg_WC_PGBCL_Settings_Postcodes extends Alg_WC_PGBCL_Settings_Section {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Postcodes' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 1.8.0
+		 * @version 1.9.0
 		 * @since   1.1.0
 		 */
 		public function get_settings() {
@@ -46,6 +46,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Postcodes' ) ) :
 				array(
 					'title' => $this->desc,
 					'type'  => 'title',
+					'desc'  => $this->get_section_desc(),
 					'id'    => 'alg_wc_gateways_by_location_postcode_section_options',
 				),
 				array(
@@ -70,7 +71,8 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Postcodes' ) ) :
 							'title' => $gateway->method_title,
 							'type'  => 'title',
 							'id'    => "alg_wc_gateways_by_location_postcode_options[{$key}]",
-							'desc'  => (
+							'desc'  => $this->get_gateway_desc(
+								$gateway,
 								__( 'One per line.', 'payment-gateways-by-customer-location-for-woocommerce' ) . ' ' .
 								__( 'Postcodes containing wildcards (e.g., <code>CB23*</code>) and fully numeric ranges (e.g., <code>90210...99000</code>) are also supported.', 'payment-gateways-by-customer-location-for-woocommerce' )
 							),

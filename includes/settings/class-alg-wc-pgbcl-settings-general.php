@@ -2,7 +2,7 @@
 /**
  * Payment Gateways by Customer Location for WooCommerce - General Section Settings
  *
- * @version 1.8.0
+ * @version 1.9.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_General' ) ) :
 	/**
 	 * Alg_WC_PGBCL_Settings_General class.
 	 *
-	 * @version 1.8.0
+	 * @version 1.9.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_PGBCL_Settings_General extends Alg_WC_PGBCL_Settings_Section {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_General' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 1.8.0
+		 * @version 1.9.0
 		 * @since   1.0.0
 		 *
 		 * @todo (dev) Force JavaScript checkout update: `billing_country`, `shipping_country`.
@@ -47,7 +47,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_General' ) ) :
 			$general_settings = array(
 				array(
 					'title' => __( 'General Options', 'payment-gateways-by-customer-location-for-woocommerce' ),
-					'desc'  => __( 'Set countries, states, cities or postcodes to include/exclude for WooCommerce payment gateways to show up.', 'payment-gateways-by-customer-location-for-woocommerce' ),
+					'desc'  => __( 'Choose which address decides which payment gateways a customer sees. Then set the rules in the other sections.', 'payment-gateways-by-customer-location-for-woocommerce' ),
 					'type'  => 'title',
 					'id'    => 'alg_wc_gateways_by_location_general_options',
 				),
@@ -133,12 +133,47 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_General' ) ) :
 					),
 				),
 				array(
+					'title'    => __( 'Improved matching', 'payment-gateways-by-customer-location-for-woocommerce' ),
+					'desc'     => __( 'Enable', 'payment-gateways-by-customer-location-for-woocommerce' ),
+					'desc_tip' => (
+						__( 'Cities: accents, dashes and extra spaces are ignored, and <code>*</code> can be used (e.g., <code>San *</code>).', 'payment-gateways-by-customer-location-for-woocommerce' ) . ' ' .
+						__( 'Postcodes: spaces and dashes are ignored, and US "ZIP+4" codes match their five digits.', 'payment-gateways-by-customer-location-for-woocommerce' ) . ' ' .
+						__( 'States: the country must match too.', 'payment-gateways-by-customer-location-for-woocommerce' ) . ' ' .
+						__( 'European Union: without the United Kingdom.', 'payment-gateways-by-customer-location-for-woocommerce' ) . '<br>' .
+						__( 'Your rules can show or hide other gateways after you enable it, so check your checkout.', 'payment-gateways-by-customer-location-for-woocommerce' )
+					),
+					'id'       => 'alg_wc_gateways_by_location_improved_matching',
+					'type'     => 'checkbox',
+					'default'  => 'no',
+				),
+				array(
+					'title'    => __( 'Log hidden gateways', 'payment-gateways-by-customer-location-for-woocommerce' ),
+					'desc'     => __( 'Enable', 'payment-gateways-by-customer-location-for-woocommerce' ),
+					'desc_tip' => sprintf(
+						/* Translators: %s: Link. */
+						__( 'To find out why a gateway is missing: enable it, open the checkout, then see %s. Disable it when you are done.', 'payment-gateways-by-customer-location-for-woocommerce' ),
+						'<a href="' . admin_url( 'admin.php?page=wc-status&tab=logs' ) . '">' .
+							__( 'WooCommerce > Status > Logs', 'payment-gateways-by-customer-location-for-woocommerce' ) .
+						'</a>'
+					),
+					'id'       => 'alg_wc_gateways_by_location_log_hidden',
+					'type'     => 'checkbox',
+					'default'  => 'no',
+				),
+				array(
 					'type' => 'sectionend',
 					'id'   => 'alg_wc_gateways_by_location_advanced_options',
 				),
 			);
 
-			return array_merge( $general_settings, $advanced_settings );
+			/**
+			 * Filters the general settings.
+			 *
+			 * @since 1.9.0
+			 *
+			 * @param array $settings Settings.
+			 */
+			return apply_filters( 'alg_wc_gateways_by_location_settings_general', array_merge( $general_settings, $advanced_settings ) );
 		}
 	}
 

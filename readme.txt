@@ -2,9 +2,9 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, payment gateway, location, ecommerce
 Requires at least: 4.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.1
+Stable tag: 1.9.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -36,6 +36,21 @@ Locations include:
 * billing state/city/postcode, or by
 * shipping state/city/postcode.
 
+**Postcodes** can have wildcards (`CB23*`) and ranges (`90210...99000`). **States** can be from any country.
+
+If a gateway is missing, enable the log: it names the rule that has hidden the gateway.
+
+The plugin works with the classic checkout, with the Checkout block, and with payment links of your orders.
+
+### &#127942; Pro Version ###
+
+With [Payment Gateways by Customer Location for WooCommerce Pro](https://wpfactory.com/item/payment-gateways-by-customer-location-for-woocommerce/) you can also:
+
+* show or hide gateways by **shipping zone**,
+* hide gateways when the billing and shipping countries differ, or when the IP address is from another country,
+* choose a **fallback gateway** for when your rules hide all gateways,
+* write your own message for when no gateway is left.
+
 ### &#128472; Feedback ###
 
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
@@ -51,11 +66,50 @@ Locations include:
 2. Activate the plugin through the "Plugins" menu in WordPress.
 3. Start by visiting plugin settings at "WPFactory > Payment Gateways by Customer Location".
 
+== Frequently Asked Questions ==
+
+= Does it work with the Checkout block? =
+
+Yes, and with the classic checkout.
+
+= Can I use several rules for one gateway? =
+
+Yes. If a gateway has rules in several sections, for example a country and a postcode, the customer must pass all of them.
+
+= Why is a gateway missing? =
+
+Enable "Log hidden gateways", open the checkout, then see "WooCommerce > Status > Logs".
+
+= What is "Improved matching"? =
+
+It ignores accents and dashes in cities, and spaces in postcodes. It also checks the country of a state, and leaves the United Kingdom out of "European Union". It is enabled on new installs. If you have used the plugin before, enable it in the general settings, then check your checkout.
+
+= Can it hide Apple Pay, Google Pay or PayPal buttons? =
+
+Not always. Those buttons are added by the gateway plugin, outside of the list of payment gateways. Turn them off in that plugin.
+
 == Screenshots ==
 
 1. Payment Gateways by Country.
 
 == Changelog ==
+
+= 1.9.0 - 28/12/2026 =
+* Fix - Checkout block - City and postcode rules now use the customer's address (instead of the shop address).
+* Fix - Payment links - Rules now use the address of the order.
+* Fix - City and postcode in the page URL no longer override the customer's address.
+* Feature - "Improved matching" option added: accents in cities, spaces in postcodes, country of a state, "European Union" without the United Kingdom (disabled by default for existing stores).
+* Feature - States - States of other countries can be added.
+* Feature - "Log hidden gateways" option added.
+* Feature - Pro - "Shipping Zones" section added.
+* Feature - Pro - Address check added: billing and shipping countries differ, IP address from another country.
+* Feature - Pro - "Fallback gateway" and "Message" options added for when no gateway is left.
+* Dev - Developers - `alg_wc_gateways_by_location_available_payment_gateways` filter added.
+* Dev - Admin settings restyled. All settings are in the same place.
+* Dev - Cart and Checkout blocks compatibility declared.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.3).
+* Tested up to: 7.2.
 
 = 1.8.1 - 20/11/2026 =
 * Dev - WPFactory Admin Menu - Library updated (to v1.1.4).

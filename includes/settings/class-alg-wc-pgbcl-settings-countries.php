@@ -2,7 +2,7 @@
 /**
  * Payment Gateways by Customer Location for WooCommerce - Countries Section Settings
  *
- * @version 1.8.0
+ * @version 1.9.0
  * @since   1.1.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Countries' ) ) :
 	/**
 	 * Alg_WC_PGBCL_Settings_Countries class.
 	 *
-	 * @version 1.8.0
+	 * @version 1.9.0
 	 * @since   1.1.0
 	 */
 	class Alg_WC_PGBCL_Settings_Countries extends Alg_WC_PGBCL_Settings_Section {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Countries' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 1.8.0
+		 * @version 1.9.0
 		 * @since   1.1.0
 		 */
 		public function get_settings() {
@@ -46,6 +46,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Countries' ) ) :
 				array(
 					'title' => $this->desc,
 					'type'  => 'title',
+					'desc'  => $this->get_section_desc(),
 					'id'    => 'alg_wc_gateways_by_location_country_section_options',
 				),
 				array(
@@ -71,6 +72,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Countries' ) ) :
 							'title' => $gateway->method_title,
 							'type'  => 'title',
 							'id'    => "alg_wc_gateways_by_location_country_options[{$key}]",
+							'desc'  => $this->get_gateway_desc( $gateway ),
 						),
 						array(
 							'title'             => __( 'Include countries', 'payment-gateways-by-customer-location-for-woocommerce' ),

@@ -2,7 +2,7 @@
 /**
  * Payment Gateways by Customer Location for WooCommerce - Cities Section Settings
  *
- * @version 1.8.0
+ * @version 1.9.0
  * @since   1.5.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Cities' ) ) :
 	/**
 	 * Alg_WC_PGBCL_Settings_Cities class.
 	 *
-	 * @version 1.8.0
+	 * @version 1.9.0
 	 * @since   1.5.0
 	 */
 	class Alg_WC_PGBCL_Settings_Cities extends Alg_WC_PGBCL_Settings_Section {
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Cities' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 1.8.0
+		 * @version 1.9.0
 		 * @since   1.5.0
 		 */
 		public function get_settings() {
@@ -46,6 +46,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Cities' ) ) :
 				array(
 					'title' => $this->desc,
 					'type'  => 'title',
+					'desc'  => $this->get_section_desc(),
 					'id'    => 'alg_wc_gateways_by_location_city_section_options',
 				),
 				array(
@@ -70,7 +71,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Settings_Cities' ) ) :
 							'title' => $gateway->method_title,
 							'type'  => 'title',
 							'id'    => "alg_wc_gateways_by_location_city_options[{$key}]",
-							'desc'  => __( 'One city per line.', 'payment-gateways-by-customer-location-for-woocommerce' ),
+							'desc'  => $this->get_gateway_desc( $gateway, __( 'One city per line.', 'payment-gateways-by-customer-location-for-woocommerce' ) ),
 						),
 						array(
 							'title'    => __( 'Include cities', 'payment-gateways-by-customer-location-for-woocommerce' ),

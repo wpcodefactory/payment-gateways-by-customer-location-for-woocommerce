@@ -2,16 +2,16 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Gateways by Customer Location for WooCommerce 1.8.1\n"
+"Project-Id-Version: Payment Gateways by Customer Location for WooCommerce 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/payment-gateways-by-customer-location-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T10:20:57+00:00\n"
+"POT-Creation-Date: 2026-12-27T21:14:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: payment-gateways-by-customer-location-for-woocommerce\n"
 
 #. Plugin Name of the plugin
@@ -26,7 +26,6 @@ msgstr ""
 
 #. Description of the plugin
 #: payment-gateways-by-customer-location-for-woocommerce.php
-#: includes/settings/class-alg-wc-pgbcl-settings-general.php:50
 msgid "Set countries, states, cities or postcodes to include/exclude for WooCommerce payment gateways to show up."
 msgstr ""
 
@@ -40,20 +39,27 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/class-alg-wc-pgbcl.php:190
+#. Translators: %1$s: Gateway title, %2$s: Rule, for example "city, exclude", %3$s: Location of the customer.
+#: includes/class-alg-wc-pgbcl-core.php:249
+#, php-format
+msgid "%1$s was hidden. Rule: %2$s. Customer: %3$s."
+msgstr ""
+
+#: includes/class-alg-wc-pgbcl.php:192
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-pgbcl.php:195
+#: includes/class-alg-wc-pgbcl.php:197
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-pgbcl.php:239
+#: includes/class-alg-wc-pgbcl.php:241
 #: includes/settings/class-alg-wc-settings-pgbcl.php:33
 msgid "Payment Gateways by Customer Location"
 msgstr ""
 
-#: includes/class-alg-wc-pgbcl.php:240
+#: includes/class-alg-wc-pgbcl.php:242
+#: includes/settings/class-alg-wc-settings-pgbcl.php:123
 msgid "WooCommerce Conditional Payment Methods by Location"
 msgstr ""
 
@@ -65,49 +71,159 @@ msgstr ""
 msgid "European Union"
 msgstr ""
 
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:322
+msgid "Message for the customer when the location rules hide all payment gateways."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:359
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:397
+msgid "Shipping Zones"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:360
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:469
+msgid "Address Check"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:393
+msgid "All other locations"
+msgstr ""
+
+#. Translators: %s: Link.
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:402
+#, php-format
+msgid "The zone comes from the shipping address and your %s. For orders without shipping, the billing address is used."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:403
+msgid "WooCommerce shipping zones"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:405
+#: includes/settings/class-alg-wc-pgbcl-settings-section.php:88
+msgid "\"Include\": the gateway is shown only there. \"Exclude\": the gateway is hidden there. Empty: no limit."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:410
+msgid "Gateways by shipping zone"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:411
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:54
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:54
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:54
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:54
+msgid "Enable section"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:423
+msgid "Include zones"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:424
+msgid "Exclude zones"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:440
+msgid "Select zones"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:465
+msgid "Select gateways"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:471
+msgid "Hide gateways when the countries of a customer do not match, for example to avoid risky orders with cash on delivery or an invoice."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:477
+msgid "Billing and shipping countries differ"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:478
+msgid "These gateways are hidden. Orders without shipping are not checked."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:485
+msgid "IP address and billing country differ"
+msgstr ""
+
+#. Translators: %s: Link.
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:488
+#, php-format
+msgid "These gateways are hidden. It needs %s in WooCommerce, or a server that detects the country. If the country of the IP address is not known, nothing is hidden. Travelers and people who use a VPN can have an IP address from another country."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:489
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:61
+msgid "Geolocation"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:516
+msgid "When No Gateway Is Left"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:521
+#: includes/settings/class-alg-wc-settings-pgbcl.php:293
+msgid "Fallback gateway"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:522
+msgid "Shown when your rules hide all gateways, even if a rule hides this one too. It must be enabled in WooCommerce."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:527
+msgid "None"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:530
+msgid "Message"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:531
+msgid "Shown at checkout when your rules hide all gateways and there is no fallback gateway. Leave blank for the WooCommerce text."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbcl-rules-pro.php:535
+msgid "For example: We cannot take payments from your area yet. Please contact us."
+msgstr ""
+
 #: includes/settings/class-alg-wc-pgbcl-settings-cities.php:33
 msgid "Cities"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:52
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:53
 msgid "Gateways by city"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:53
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:53
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:53
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:55
-msgid "Enable section"
-msgstr ""
-
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:73
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:74
 msgid "One city per line."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:76
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:77
 msgid "Include cities"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:78
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:79
 msgid "Payment gateway will be available ONLY if customer is from selected cities."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:79
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:90
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:79
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:92
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:82
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:93
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:82
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:80
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:91
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:81
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:94
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:84
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:95
 #: includes/settings/class-alg-wc-pgbcl-settings-states.php:95
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:108
 msgid "If set empty - option is ignored."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:87
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:88
 msgid "Exclude cities"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:89
+#: includes/settings/class-alg-wc-pgbcl-settings-cities.php:90
 msgid "Payment gateway will NOT be available if customer is from selected cities."
 msgstr ""
 
@@ -115,28 +231,29 @@ msgstr ""
 msgid "Countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:52
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:53
 msgid "Gateways by country"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:76
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:78
 msgid "Include countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:78
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:80
 msgid "Payment gateway will be available ONLY if customer is from selected countries."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:86
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:99
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:88
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:101
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:71
 msgid "Select countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:89
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:91
 msgid "Exclude countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:91
+#: includes/settings/class-alg-wc-pgbcl-settings-countries.php:93
 msgid "Payment gateway will NOT be available if customer is from selected countries."
 msgstr ""
 
@@ -148,22 +265,23 @@ msgstr ""
 msgid "General Options"
 msgstr ""
 
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:50
+msgid "Choose which address decides which payment gateways a customer sees. Then set the rules in the other sections."
+msgstr ""
+
 #: includes/settings/class-alg-wc-pgbcl-settings-general.php:55
 msgid "Detect country by"
 msgstr ""
 
 #. Translators: %1$s: Option name, %2$s: Link.
 #: includes/settings/class-alg-wc-pgbcl-settings-general.php:58
+#, php-format
 msgid "If you are going to select \"%1$s\" option here, please make sure that %2$s in WooCommerce is available."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pgbcl-settings-general.php:59
 #: includes/settings/class-alg-wc-pgbcl-settings-general.php:71
 msgid "Country by IP"
-msgstr ""
-
-#: includes/settings/class-alg-wc-pgbcl-settings-general.php:61
-msgid "Geolocation"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pgbcl-settings-general.php:69
@@ -228,87 +346,230 @@ msgstr ""
 msgid "If payment gateways section on the checkout page is not updated automatically when customer changes state, city or postcode, select fields to force the update."
 msgstr ""
 
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:136
+msgid "Improved matching"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:137
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:151
+msgid "Enable"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:139
+msgid "Cities: accents, dashes and extra spaces are ignored, and <code>*</code> can be used (e.g., <code>San *</code>)."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:140
+msgid "Postcodes: spaces and dashes are ignored, and US \"ZIP+4\" codes match their five digits."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:141
+msgid "States: the country must match too."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:142
+msgid "European Union: without the United Kingdom."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:143
+msgid "Your rules can show or hide other gateways after you enable it, so check your checkout."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:150
+msgid "Log hidden gateways"
+msgstr ""
+
+#. Translators: %s: Link.
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:154
+#, php-format
+msgid "To find out why a gateway is missing: enable it, open the checkout, then see %s. Disable it when you are done."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-general.php:156
+msgid "WooCommerce > Status > Logs"
+msgstr ""
+
 #: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:33
 msgid "Postcodes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:52
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:53
 msgid "Gateways by postcode"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:74
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:76
 msgid "One per line."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:75
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:77
 msgid "Postcodes containing wildcards (e.g., <code>CB23*</code>) and fully numeric ranges (e.g., <code>90210...99000</code>) are also supported."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:79
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:81
 msgid "Include postcodes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:81
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:83
 msgid "Payment gateway will be available ONLY if customer is from selected postcodes."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:90
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:92
 msgid "Exclude postcodes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:92
+#: includes/settings/class-alg-wc-pgbcl-settings-postcodes.php:94
 msgid "Payment gateway will NOT be available if customer is from selected postcodes."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-section.php:89
+msgid "If a gateway has rules in several sections, the customer must pass all of them."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-section.php:108
+msgid "This gateway is switched off in the WooCommerce settings."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pgbcl-settings-states.php:33
 msgid "States"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:54
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:53
 msgid "Gateways by state"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:76
-msgid "Base country states only."
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:60
+msgid "States of other countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:79
-msgid "Include states"
-msgstr ""
-
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:81
-msgid "Payment gateway will be available ONLY if customer is from selected states."
-msgstr ""
-
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:89
-#: includes/settings/class-alg-wc-pgbcl-settings-states.php:102
-msgid "Select states"
+#. Translators: %s: Country name.
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:63
+#, php-format
+msgid "The lists below have the states of your store's country (%s). To add states of other countries, choose the countries here and save changes."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pgbcl-settings-states.php:92
-msgid "Exclude states"
+msgid "Include states"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pgbcl-settings-states.php:94
+msgid "Payment gateway will be available ONLY if customer is from selected states."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:102
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:115
+msgid "Select states"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:105
+msgid "Exclude states"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbcl-settings-states.php:107
 msgid "Payment gateway will NOT be available if customer is from selected states."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-pgbcl.php:57
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-settings-pgbcl.php:127
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:132
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:133
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:136
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:257
+msgid "Rules by shipping zone"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:258
+msgid "Hide gateways when billing and shipping countries differ"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:259
+msgid "Hide gateways when the IP address is from another country"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:260
+msgid "Your own message when no gateway is left"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:261
+msgid "A fallback gateway when nothing else is left"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:264
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:266
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:287
+msgid "More Rules"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:290
+msgid "Shipping zones"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:290
+msgid "For example, \"Cash on delivery\" only in your \"Local\" zone."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:291
+msgid "Address check"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:291
+msgid "Hide gateways when billing and shipping countries differ, or when the IP address is from another country."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:292
+msgid "Message when no gateway is left"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:292
+msgid "Tell customers what to do instead of the WooCommerce text."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:293
+msgid "Shown when your rules hide all gateways."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:316
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:321
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbcl.php:349
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-pgbcl.php:62
+#: includes/settings/class-alg-wc-settings-pgbcl.php:354
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-pgbcl.php:63
+#: includes/settings/class-alg-wc-settings-pgbcl.php:355
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-pgbcl.php:64
+#: includes/settings/class-alg-wc-settings-pgbcl.php:356
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-pgbcl.php:104
+#: includes/settings/class-alg-wc-settings-pgbcl.php:402
 msgid "Your settings have been reset."
 msgstr ""

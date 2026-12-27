@@ -2,7 +2,7 @@
 /**
  * Payment Gateways by Customer Location for WooCommerce - Main Class
  *
- * @version 1.8.0
+ * @version 1.9.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 	/**
 	 * Alg_WC_PGBCL class.
 	 *
-	 * @version 1.8.0
+	 * @version 1.9.0
 	 * @since   1.0.0
 	 */
 	final class Alg_WC_PGBCL {
@@ -90,7 +90,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 				require_once plugin_dir_path( ALG_WC_PGBCL_FILE ) . 'vendor/autoload.php';
 			}
 
-			// Declare compatibility with custom order tables for WooCommerce.
+			// Declare compatibility with WooCommerce features.
 			add_action( 'before_woocommerce_init', array( $this, 'wc_declare_compatibility' ) );
 
 			// Pro.
@@ -108,9 +108,9 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 		}
 
 		/**
-		 * Declare compatibility with WooCommerce custom order tables.
+		 * Declare compatibility with WooCommerce custom order tables and with the Cart and Checkout blocks.
 		 *
-		 * @version 1.6.0
+		 * @version 1.9.0
 		 * @since   1.6.0
 		 *
 		 * @see https://developer.woocommerce.com/docs/features/high-performance-order-storage/recipe-book/
@@ -123,11 +123,13 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 					array( ALG_WC_PGBCL_FILE )
 				);
 				foreach ( $files as $file ) {
-					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
-						'custom_order_tables',
-						$file,
-						true
-					);
+					foreach ( array( 'custom_order_tables', 'cart_checkout_blocks' ) as $feature ) {
+						\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+							$feature,
+							$file,
+							true
+						);
+					}
 				}
 			}
 		}
@@ -218,7 +220,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 		/**
 		 * Move WC settings tab to WPFactory menu.
 		 *
-		 * @version 1.7.1
+		 * @version 1.9.0
 		 * @since   1.7.0
 		 */
 		public function move_wc_settings_tab_to_wpfactory_menu() {
@@ -239,8 +241,8 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 					'menu_title'         => __( 'Payment Gateways by Customer Location', 'payment-gateways-by-customer-location-for-woocommerce' ),
 					'page_title'         => __( 'WooCommerce Conditional Payment Methods by Location', 'payment-gateways-by-customer-location-for-woocommerce' ),
 					'plugin_icon'        => array(
-						'get_url_method'    => 'wporg_plugins_api',
-						'wporg_plugin_slug' => 'payment-gateways-by-customer-location-for-woocommerce',
+						'get_url_method' => 'manual',
+						'url'            => $this->plugin_url() . '/assets/images/icon.svg',
 					),
 				)
 			);
@@ -264,7 +266,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 		/**
 		 * Handle plugin version updates.
 		 *
-		 * @version 1.8.0
+		 * @version 1.9.0
 		 * @since   1.1.0
 		 */
 		public function version_updated() {
@@ -289,8 +291,57 @@ if ( ! class_exists( 'Alg_WC_PGBCL' ) ) :
 				}
 			}
 
+			// New install.
+			if ( ! $this->has_options() ) {
+				$this->set_recommended_options();
+			}
+
 			// Update version.
 			update_option( 'alg_wc_gateways_by_location_version', $this->version );
+		}
+
+		/**
+		 * Is there any option saved by the plugin, optionally only options with a value.
+		 *
+		 * Stores that already use the plugin keep the way their rules work.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @param bool $only_rules Only rules, i.e., gateways with chosen locations.
+		 *
+		 * @return bool
+		 */
+		public function has_options( $only_rules = false ) {
+			global $wpdb;
+			$options = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare(
+					"SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s",
+					$wpdb->esc_like( 'alg_wc_gateways_by_location_' ) . '%'
+				)
+			);
+			if ( ! $only_rules ) {
+				return ! empty( $options );
+			}
+			foreach ( $options as $option ) {
+				if ( preg_match( '/_(include|exclude)$/', $option->option_name ) ) {
+					$rules = maybe_unserialize( $option->option_value );
+					if ( is_array( $rules ) && array_filter( $rules ) ) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * Set recommended options. For stores that have no rules yet.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 */
+		public function set_recommended_options() {
+			update_option( 'alg_wc_gateways_by_location_improved_matching', 'yes' );
 		}
 
 		/**

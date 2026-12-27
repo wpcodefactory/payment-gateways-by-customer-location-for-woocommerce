@@ -2,7 +2,7 @@
 /**
  * Payment Gateways by Customer Location for WooCommerce - Core Class
  *
- * @version 1.8.0
+ * @version 1.9.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Core' ) ) :
 	/**
 	 * Alg_WC_PGBCL_Core class.
 	 *
-	 * @version 1.8.0
+	 * @version 1.9.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_PGBCL_Core {
@@ -41,6 +41,16 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Core' ) ) :
 		 * @var array
 		 */
 		public $options_data;
+
+		/**
+		 * Messages that are already in the log.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @var array
+		 */
+		public $logged = array();
 
 		/**
 		 * Constructor.
@@ -92,7 +102,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Core' ) ) :
 		/**
 		 * Check data.
 		 *
-		 * @version 1.8.0
+		 * @version 1.9.0
 		 * @since   1.1.0
 		 *
 		 * @param string $type     The type of location data ('country', 'state', 'city', 'postcode').
@@ -104,9 +114,11 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Core' ) ) :
 		public function check_data( $type, $needle, $haystack ) {
 			switch ( $type ) {
 				case 'country':
-				case 'state':
-				case 'city':
 					return in_array( $needle, $haystack, true );
+				case 'state':
+					return alg_wc_gateways_by_location_check_state( $needle, $haystack );
+				case 'city':
+					return alg_wc_gateways_by_location_check_city( $needle, $haystack );
 				case 'postcode':
 					return alg_wc_gateways_by_location_check_postcode( $needle, $haystack );
 			}
@@ -137,7 +149,7 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Core' ) ) :
 		/**
 		 * Available payment gateways.
 		 *
-		 * @version 1.8.0
+		 * @version 1.9.0
 		 * @since   1.0.0
 		 *
 		 * @param array $available_gateways The list of available payment gateways.
@@ -145,10 +157,11 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Core' ) ) :
 		 * @return array The filtered list of available payment gateways.
 		 *
 		 * @todo (dev) Apply `alg_wc_gateways_by_location` filter.
-		 * @todo (dev) Add option to detect customer's country and state by current `$_REQUEST` (as it is now done with postcodes).
 		 * @todo (feature) Add more locations options.
 		 */
 		public function available_payment_gateways( $available_gateways ) {
+			$all_gateways = $available_gateways;
+
 			// Prepare options data.
 			if ( ! isset( $this->options_data ) ) {
 				$this->options_data = array();
@@ -184,33 +197,64 @@ if ( ! class_exists( 'Alg_WC_PGBCL_Core' ) ) :
 					if ( 'no' === get_option( 'alg_wc_gateways_by_location_' . $type . '_section_enabled', 'yes' ) ) {
 						continue;
 					}
-					if ( '' !== $customer_data[ $type ] ) {
+					if ( '' === $customer_data[ $type ] ) {
+						continue;
+					}
+					foreach ( array( 'include', 'exclude' ) as $incl_or_excl ) {
 						if (
-							(
-								! empty( $this->options_data[ $type ]['include'][ $key ] ) &&
-								! $this->check_data(
-									$type,
-									$customer_data[ $type ],
-									$this->options_data[ $type ]['include'][ $key ]
-								)
-							) ||
-							(
-								! empty( $this->options_data[ $type ]['exclude'][ $key ] ) &&
-								$this->check_data(
-									$type,
-									$customer_data[ $type ],
-									$this->options_data[ $type ]['exclude'][ $key ]
-								)
+							! empty( $this->options_data[ $type ][ $incl_or_excl ][ $key ] ) &&
+							( 'exclude' === $incl_or_excl ) === $this->check_data(
+								$type,
+								$customer_data[ $type ],
+								$this->options_data[ $type ][ $incl_or_excl ][ $key ]
 							)
 						) {
+							$this->log_hidden_gateway( $gateway, $type, $incl_or_excl, $customer_data[ $type ] );
 							unset( $available_gateways[ $key ] );
+							continue 3;
 						}
 					}
 				}
 			}
 
-			// Return result.
-			return $available_gateways;
+			/**
+			 * Filters the gateways that are left after the location rules.
+			 *
+			 * @since 1.9.0
+			 *
+			 * @param array             $available_gateways Gateways that are left.
+			 * @param array             $all_gateways       Gateways before the location rules.
+			 * @param Alg_WC_PGBCL_Core $core               Core object.
+			 */
+			return apply_filters( 'alg_wc_gateways_by_location_available_payment_gateways', $available_gateways, $all_gateways, $this );
+		}
+
+		/**
+		 * Log hidden gateway.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @param WC_Payment_Gateway $gateway Gateway.
+		 * @param string             $type    Type of the rule, for example "city".
+		 * @param string             $rule    Rule, for example "exclude".
+		 * @param string             $value   What the customer has.
+		 */
+		public function log_hidden_gateway( $gateway, $type, $rule, $value ) {
+			if ( 'yes' !== get_option( 'alg_wc_gateways_by_location_log_hidden', 'no' ) ) {
+				return;
+			}
+			$message = sprintf(
+				/* Translators: %1$s: Gateway title, %2$s: Rule, for example "city, exclude", %3$s: Location of the customer. */
+				__( '%1$s was hidden. Rule: %2$s. Customer: %3$s.', 'payment-gateways-by-customer-location-for-woocommerce' ),
+				wp_strip_all_tags( $gateway->get_title() ) . " ({$gateway->id})",
+				"{$type}, {$rule}",
+				$value
+			);
+			if ( ! in_array( $message, $this->logged, true ) ) {
+				$this->logged[] = $message;
+				wc_get_logger()->info( $message, array( 'source' => 'payment-gateways-by-location' ) );
+			}
 		}
 	}
 
